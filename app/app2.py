@@ -135,7 +135,6 @@ st.sidebar.markdown("---")
 page = st.sidebar.radio("Navegação", [
     "Capa",
     "Visão Executiva", 
-    "Emissões & Clima", 
     "Uso da Terra & Risco", 
     "Pastagens & Carbono"
 ])
@@ -147,7 +146,7 @@ anos_disponiveis = sorted(df_seeg['ano'].unique(), reverse=True)
 estados_disponiveis = ["Todos"] + sorted(df_seeg['estado'].dropna().unique())
 biomas_disponiveis = ["Todos"] + sorted(df_seeg['bioma'].dropna().unique())
 
-f_ano = st.sidebar.slider("Ano", min_value=int(min(anos_disponiveis)), max_value=int(max(anos_disponiveis)), value=(2010, 2022))
+f_ano = st.sidebar.slider("Ano", min_value=int(min(anos_disponiveis)), max_value=int(max(anos_disponiveis)), value=(2000, 2024))
 # Lógica para capturar o clique no Treemap e alterar o filtro lateral
 if "tree_selection" in st.session_state:
     sel = st.session_state["tree_selection"]
@@ -255,7 +254,7 @@ if page == "Visão Executiva":
     st.markdown("<br>", unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
-    with st.expander("💡 Insight: Visão Executiva", expanded=True):
+    with st.expander("💡 Insight: Visão Executiva", expanded=False):
         st.markdown("""
         <div style="background-color: #007A33; padding: 20px; border-radius: 10px; color: white;">
             <strong>Contexto de Mercado de Carbono</strong><br>
@@ -329,7 +328,7 @@ if page == "Visão Executiva":
         )
         fig_cols.update_traces(marker_color='#007A33')
         fig_cols.update_layout(xaxis_title="", height=450, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=20))
-        with st.expander("💡 Insights", expanded=True):
+        with st.expander("💡 Insights", expanded=False):
             st.markdown('''
             <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
                 <i>A Mudança de Uso da Terra e Floresta é o setor dominante, respondendo historicamente por mais da metade das emissões nacionais. Projetos de carbono focados em conservação florestal (REDD+) e reflorestamento representam a maior alavanca para mitigação.</i>
@@ -361,7 +360,7 @@ if page == "Visão Executiva":
                 height=450, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=20),
                 legend=dict(orientation="h", yanchor="bottom", y=-0.3, xanchor="center", x=0.5)
             )
-            with st.expander("💡 Insights", expanded=True):
+            with st.expander("💡 Insights", expanded=False):
                 st.markdown('''
                 <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
                     <i>O pico histórico de emissões ocorreu entre 2000 e 2004. A forte queda a partir de 2005 demonstra a eficácia de políticas públicas de controle. Investimentos em conformidade ambiental (como o EUDR) tornaram-se vitais para manter a competitividade internacional.</i>
@@ -391,7 +390,7 @@ if page == "Visão Executiva":
             )
             fig_sub.update_traces(marker_color='#007A33') 
             fig_sub.update_layout(xaxis_title="", height=450, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=20))
-            with st.expander("💡 Insights", expanded=True):
+            with st.expander("💡 Insights", expanded=False):
                 st.markdown('''
                 <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
                     <i>Apesar da redução histórica, o Desmatamento contínuo lidera como a subcategoria mais crítica. O mercado voluntário de carbono atua diretamente como incentivo econômico para combater essa fronteira de emissões.</i>
@@ -418,199 +417,13 @@ if page == "Visão Executiva":
                 height=450, margin={"r":0,"t":25,"l":0,"b":0}, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF',
                 coloraxis_colorbar=dict(orientation="h", yanchor="bottom", y=-0.2, xanchor="center", x=0.5)
             )
-            with st.expander("💡 Insights", expanded=True):
+            with st.expander("💡 Insights", expanded=False):
                 st.markdown('''
                 <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
                     <i>Pará, Mato Grosso e Minas Gerais destacam-se como os maiores emissores, tracionados pela conversão de terras (desmatamento). Em contraste, São Paulo apresenta um perfil industrial e logístico, com emissões lideradas pela malha rodoviária, exigindo diferentes estratégias de descarbonização.</i>
                 </div>
                 ''', unsafe_allow_html=True)
             st.plotly_chart(fig_map, use_container_width=True, config={'displayModeBar': False})
-
-# ==============================================================================
-# PÁGINA 2: EMISSÕES & CLIMA
-# ==============================================================================
-elif page == "Emissões & Clima":
-    from plotly.subplots import make_subplots
-    st.header("Relação de Emissão e Clima na Agropecuária")
-    st.markdown("<br>", unsafe_allow_html=True)
-
-    st.markdown("<br>", unsafe_allow_html=True)
-    with st.expander("💡 Insight: Emissões & Clima", expanded=True):
-        st.markdown("""
-        <div style="background-color: #007A33; padding: 20px; border-radius: 10px; color: white;">
-            <strong>Contexto de Mercado de Carbono</strong><br>
-            <i>Nesta seção, analisamos exclusivamente o setor Agropecuário. Historicamente, observamos que o período de 2012 a 2023 registrou índices de precipitação abaixo da média do século (2000-2024). Testamos a hipótese de que o estresse hídrico e a variação de chuvas nos estados impactam diretamente as emissões da agropecuária, um dado crucial para modelagem de risco físico em projetos de carbono.</i>
-        </div>
-        """, unsafe_allow_html=True)
-    
-    # 1. Preparação dos dados para métricas
-    import scipy.stats as stats
-    
-    media_precipitacao = s_chuva['Chuva_mm'].mean() if len(s_chuva) > 0 else 0
-    
-    # Teste de Hipótese (Pearson) por Estado
-    chuva_anual_hp = s_chuva.groupby(['estado', 'ano'])['Chuva_mm'].sum().reset_index()
-    emis_anual_hp = s_seeg[s_seeg['setor_nivel1'] == 'Agropecuária'].groupby(['estado', 'ano'])['emissao_liquida_toneladas'].sum().reset_index()
-    df_hp_join = pd.merge(chuva_anual_hp, emis_anual_hp, on=['estado', 'ano'], how='inner')
-    
-    estados_h0_rejeitada = 0
-    total_estados_teste = 0
-    for est in df_hp_join['estado'].unique():
-        df_e = df_hp_join[df_hp_join['estado'] == est]
-        if len(df_e) >= 3: # Pearson exige pelo menos 3 pontos
-            corr, p_value = stats.pearsonr(df_e['Chuva_mm'], df_e['emissao_liquida_toneladas'])
-            if not pd.isna(p_value):
-                total_estados_teste += 1
-                # O usuário definiu H0: "Estão relacionadas". 
-                # Estatisticamente, p < 0.05 prova correlação. Logo, p >= 0.05 rejeita a relação.
-                if p_value >= 0.05:
-                    estados_h0_rejeitada += 1
-                    
-    help_hp = (
-        "Teste de Correlação de Pearson (α = 5%). O teste mediu a dependência linear entre chuva "
-        "anual e emissões agropecuárias por estado. Em estatística, H0 é 'Sem relação'. Como sua "
-        "H0 inverteu isso ('Estão relacionadas'), a rejeição da sua H0 ocorre quando o p-valor >= 0.05 "
-        "(falta de evidência de correlação). O número mostra quantos estados não apresentaram relação significativa."
-    )
-    
-    df_chuva_estado = s_chuva.groupby('estado')['Chuva_mm'].sum().reset_index()
-    if len(df_chuva_estado) > 0:
-        estado_mais_chuva = df_chuva_estado.loc[df_chuva_estado['Chuva_mm'].idxmax()]['estado']
-        estado_menos_chuva = df_chuva_estado.loc[df_chuva_estado['Chuva_mm'].idxmin()]['estado']
-    else:
-        estado_mais_chuva = "N/A"
-        estado_menos_chuva = "N/A"
-        
-    col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Precipitação Média Anual", f"{media_precipitacao:,.1f} mm", help="Média de precipitação anual para o período e região selecionados.")
-    col2.metric("Teste Hipótese: H0 Rejeitada", f"{estados_h0_rejeitada} / {total_estados_teste} UFs", help=help_hp)
-    col3.metric("Maior Precipitação", estado_mais_chuva, help="Estado com o maior volume acumulado de chuvas no período.")
-    col4.metric("Menor Precipitação", estado_menos_chuva, help="Estado com o menor volume acumulado de chuvas no período.")
-    
-
-        
-    st.markdown("<br>", unsafe_allow_html=True)
-    c1, spacer, c2 = st.columns([1, 0.05, 1])
-    
-    with c1:
-        chuva_ano = s_chuva.groupby('ano')['Chuva_mm'].mean().reset_index()
-        s_seeg_agro = s_seeg[s_seeg['setor_nivel1'] == 'Agropecuária']
-        emis_ano = s_seeg_agro.groupby('ano')['emissao_liquida_toneladas'].sum().reset_index()
-        df_ano = pd.merge(chuva_ano, emis_ano, on='ano', how='inner')
-        
-        if len(df_ano) > 0:
-            fig_dual = make_subplots(specs=[[{"secondary_y": True}]])
-            fig_dual.add_trace(
-                go.Bar(x=df_ano['ano'], y=df_ano['Chuva_mm'], name="Chuva Média (mm)", marker_color="#3498DB"),
-                secondary_y=False,
-            )
-            fig_dual.add_trace(
-                go.Scatter(x=df_ano['ano'], y=df_ano['emissao_liquida_toneladas'], name="Emissões Líquidas", line=dict(color="#DC2626", width=3)),
-                secondary_y=True,
-            )
-            fig_dual.update_layout(xaxis_title="", 
-                title="Chuva Média Anual vs Emissões", paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=80), height=400,
-                legend=dict(orientation="h", yanchor="bottom", y=-0.5, xanchor="center", x=0.5)
-            )
-            with st.expander("💡 Insights", expanded=True):
-                st.markdown('''
-                <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
-                    <i>O cruzamento das séries temporais ilustra que, mesmo com a anomalia hídrica negativa (chuvas abaixo da média) consolidada entre 2012 e 2023, a curva de emissões apresenta dinâmicas próprias. Isso indica que, no macrocenário, a resiliência das emissões agropecuárias independe das flutuações pluviométricas anuais.</i>
-                </div>
-                ''', unsafe_allow_html=True)
-            st.plotly_chart(fig_dual, use_container_width=True, config={'displayModeBar': False})
-            
-    with c2:
-        chuva_anual_est = s_chuva.groupby(['estado', 'ano'])['Chuva_mm'].sum().reset_index()
-        emis_anual_est = s_seeg[s_seeg['setor_nivel1'] == 'Agropecuária'].groupby(['estado', 'ano'])['emissao_liquida_toneladas'].sum().reset_index()
-        df_corr_join = pd.merge(chuva_anual_est, emis_anual_est, on=['estado', 'ano'], how='inner')
-        
-        corrs = []
-        for est in df_corr_join['estado'].unique():
-            df_e = df_corr_join[df_corr_join['estado'] == est]
-            if len(df_e) >= 3:
-                corr, p_value = stats.pearsonr(df_e['Chuva_mm'], df_e['emissao_liquida_toneladas'])
-                if not pd.isna(corr) and not pd.isna(p_value):
-                    status_h0 = "H0 Rejeitada (Sem Relação)" if p_value >= 0.05 else "H0 Não Rejeitada (Com Relação)"
-                    corrs.append({'estado': est, 'Correlacao': corr, 'abs_corr': abs(corr), 'Status': status_h0})
-        
-        if len(corrs) > 0:
-            df_corr = pd.DataFrame(corrs)
-            fig_tree = px.treemap(
-                df_corr, 
-                path=['Status', 'estado'], 
-                values='abs_corr', 
-                color='Status',
-                color_discrete_map={"H0 Rejeitada (Sem Relação)": "#7F8C8D", "H0 Não Rejeitada (Com Relação)": "#007A33"},
-                title="Status do Teste de Hipótese por Estado"
-            )
-            fig_tree.update_traces(textfont=dict(color='white'))
-            fig_tree.update_layout(xaxis_title="", height=400, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=20))
-            with st.expander("💡 Insights", expanded=True):
-                st.markdown('''
-                <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
-                    <i>Aplicamos testes estatísticos rigorosos de correlação para validar a dependência entre chuva e emissões. O resultado rejeitou a correlação linear em 19 das 27 unidades federativas. Apenas 8 estados demonstraram indícios de que o volume de chuvas afeta as emissões agropecuárias, reforçando que práticas de manejo e expansão do rebanho ditam a pegada de carbono estadual, não o clima.</i>
-                </div>
-                ''', unsafe_allow_html=True)
-            st.plotly_chart(fig_tree, use_container_width=True, config={'displayModeBar': False}, on_select="rerun", key="tree_selection")
-
-    st.markdown("<br><br>", unsafe_allow_html=True)
-    c3, spacer2, c4 = st.columns([1, 0.05, 1])
-    
-    with c3:
-        s_seeg_agro_n2 = s_seeg[s_seeg['setor_nivel1'] == 'Agropecuária']
-        df_area_agro = s_seeg_agro_n2.groupby(['ano', 'setor_nivel2'])['emissao_liquida_toneladas'].sum().reset_index()
-        
-        if len(df_area_agro) > 0:
-            fig_area_agro = px.area(
-                df_area_agro, 
-                x='ano', 
-                y='emissao_liquida_toneladas', 
-                color='setor_nivel2',
-                title="Evolução Emissões Agropecuárias (Subsetor)",
-                labels={'ano': 'Ano', 'emissao_liquida_toneladas': 'Emissões Líquidas (tCO₂e)', 'setor_nivel2': 'Subsetor'}
-            )
-            fig_area_agro.update_layout(xaxis_title="", 
-                height=400, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=80),
-                legend=dict(orientation="h", yanchor="bottom", y=-0.5, xanchor="center", x=0.5)
-            )
-            with st.expander("💡 Insights", expanded=True):
-                st.markdown('''
-                <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
-                    <i>A composição das emissões agropecuárias varia fortemente regionalmente. Estados como Amapá, Acre, Rondônia, Mato Grosso, Sergipe e Maranhão registraram alta impulsionada pela expansão do rebanho bovino (fermentação entérica). Em contrapartida, polos como São Paulo e Mato Grosso do Sul apresentaram reduções estruturais, viabilizadas por ganhos de produtividade e manejo focado em sequestro de carbono no solo (C-Soil).</i>
-                </div>
-                ''', unsafe_allow_html=True)
-            st.plotly_chart(fig_area_agro, use_container_width=True, config={'displayModeBar': False})
-        else:
-            st.info("Não há dados de emissões para o setor Agropecuária nesta seleção.")
-
-    with c4:
-        df_chuva_media = s_chuva.groupby('estado')['Chuva_mm'].mean().reset_index()
-        if len(df_chuva_media) > 0:
-            fig_map_chuva = px.choropleth(
-                df_chuva_media,
-                geojson=brazil_geojson,
-                locations='estado',
-                featureidkey="properties.name",
-                color='Chuva_mm',
-                color_continuous_scale='Blues',
-                title="Mapa: Precipitação Média por Estado",
-                labels={'Chuva_mm': 'Precipitação (mm)'}
-            )
-            fig_map_chuva.update_geos(fitbounds="locations", visible=False)
-            fig_map_chuva.update_layout(xaxis_title="", 
-                height=400, margin={"r":0,"t":40,"l":0,"b":0}, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF',
-                coloraxis_colorbar=dict(orientation="h", yanchor="bottom", y=-0.2, xanchor="center", x=0.5)
-            )
-            with st.expander("💡 Insights", expanded=True):
-                st.markdown('''
-                <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
-                    <i>A distribuição geográfica da chuva comprova a disparidade climática do país, mas reforça a independência das emissões. Os extremos — Pará (maior índice de chuvas) e Sergipe (menor precipitação) — não possuem emissões atreladas ao volume hídrico, mas sim ditadas puramente por seus estilos de produção e expansão agropecuária.</i>
-                </div>
-                ''', unsafe_allow_html=True)
-            st.plotly_chart(fig_map_chuva, use_container_width=True, config={'displayModeBar': False})
-        else:
-            st.info("Sem dados de chuva para o mapa.")
 
 # ==============================================================================
 # PÁGINA 3: USO DA TERRA & RISCO
@@ -620,7 +433,7 @@ elif page == "Uso da Terra & Risco":
     st.markdown("<br>", unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
-    with st.expander("💡 Insight: Uso da Terra & Risco", expanded=True):
+    with st.expander("💡 Insight: Uso da Terra & Risco", expanded=False):
         st.markdown("""
         <div style="background-color: #007A33; padding: 20px; border-radius: 10px; color: white;">
             <strong>Contexto de Mercado de Carbono</strong><br>
@@ -689,7 +502,7 @@ elif page == "Uso da Terra & Risco":
                 labels={'Classe': 'Uso do Solo', 'area_ha': 'Área (Mi ha)', 'ano': 'Ano'}
             )
             fig_bar_comp.update_layout(xaxis_title="", height=400, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=20))
-            with st.expander("💡 Insights", expanded=True):
+            with st.expander("💡 Insights", expanded=False):
                 st.markdown('''
                 <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
                     <i>Os dados evidenciam uma correlação direta: a retração expressiva das áreas florestais nativas espelha, em quase totalidade, o avanço da fronteira agropecuária. A conversão de terras para expansão de pastagens (pecuária extensiva) e de lavouras comerciais é o principal driver por trás da supressão vegetal.</i>
@@ -717,7 +530,7 @@ elif page == "Uso da Terra & Risco":
                 labels={'ano': 'Ano', 'area_ha': 'Área Desmatada (ha)', 'origem_dados': 'Local'}
             )
             fig_eudr.update_layout(xaxis_title="", height=400, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=20))
-            with st.expander("💡 Insights", expanded=True):
+            with st.expander("💡 Insights", expanded=False):
                 st.markdown('''
                 <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
                     <i>O avanço do desmatamento sobre Áreas Protegidas (Terras Indígenas e Unidades de Conservação) acende um alerta vermelho para o risco socioambiental. Esse avanço não apenas destrói a biodiversidade e impacta culturas originárias, mas também inviabiliza a comercialização de commodities para mercados exigentes, como a União Europeia, devido a regulamentações rigorosas de compliance ambiental (ex: EUDR).</i>
@@ -743,7 +556,7 @@ elif page == "Uso da Terra & Risco":
         )
         fig_bioma.update_layout(xaxis_title="", height=450, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=20))
         
-        with st.expander("💡 Insights", expanded=True):
+        with st.expander("💡 Insights", expanded=False):
             st.markdown('''
             <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
                 <i>A Amazônia e o Cerrado lideram historicamente como os biomas mais impactados pelo desmatamento. Esse volume de área suprimida reforça a urgência de concentrar esforços de monitoramento, fiscalização e estruturação de projetos de carbono de conservação (REDD+) e reflorestamento (ARR) nessas regiões críticas.</i>
@@ -759,7 +572,7 @@ elif page == "Pastagens & Carbono":
     st.markdown("<br>", unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
-    with st.expander("💡 Insight: Pastagens & Carbono", expanded=True):
+    with st.expander("💡 Insight: Pastagens & Carbono", expanded=False):
         st.markdown("""
         <div style="background-color: #007A33; padding: 20px; border-radius: 10px; color: white;">
             <strong>Contexto de Mercado de Carbono</strong><br>
@@ -834,7 +647,7 @@ elif page == "Pastagens & Carbono":
                     height=450, margin={"r":0,"t":40,"l":0,"b":0}, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF',
                     coloraxis_colorbar=dict(orientation="h", yanchor="bottom", y=-0.2, xanchor="center", x=0.5)
                 )
-                with st.expander("💡 Insights", expanded=True):
+                with st.expander("💡 Insights", expanded=False):
                     st.markdown('''
                     <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
                         <i>Mato Grosso, Mato Grosso do Sul e Minas Gerais despontam no mapa como os maiores celeiros de pastagens degradadas do país. Geograficamente, esses estados concentram a maior oportunidade de originação de créditos de carbono via projetos de regeneração do solo (C-Soil) associados à pecuária.</i>
@@ -860,7 +673,7 @@ elif page == "Pastagens & Carbono":
                 )
                 fig_scatter.update_traces(textposition='top center')
                 fig_scatter.update_layout(xaxis_title="", height=450, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=20))
-                with st.expander("💡 Insights", expanded=True):
+                with st.expander("💡 Insights", expanded=False):
                     st.markdown('''
                     <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
                         <i>A dispersão valida que Mato Grosso e Minas Gerais são duplamente críticos: lideram em volume de emissões (tCO₂e) e extensão de área degradada. Eles representam o 'Ground Zero' (foco prioritário) para estruturação de projetos integrados de mitigação e recuperação, garantindo o maior retorno ambiental e financeiro sobre o investimento.</i>
@@ -870,38 +683,6 @@ elif page == "Pastagens & Carbono":
 
         st.markdown("<br><br>", unsafe_allow_html=True)
         
-        # Intensidade de Carbono sobre Pastagem
-        # Usamos s_past em vez de s_cob pois a base de cobertura nível 1 agregada nacionalmente não possui campo "estado"
-        # Excluímos emissões de "Cultivo em sistema irrigado inundado" (arroz) pois não correspondem à área de pastagem
-        emis_agro_sem_arroz = s_seeg[
-            (s_seeg['setor_nivel1'] == 'Agropecuária') & 
-            (s_seeg['ano'] == ano_max) & 
-            (s_seeg['setor_nivel3'] != 'Cultivo em sistema irrigado inundado')
-        ].groupby('estado')['emissao_liquida_toneladas'].sum().reset_index()
-        past_estado = s_past[s_past['ano'] == ano_max].groupby('estado')['area_ha'].sum().reset_index()
-        past_estado.rename(columns={'area_ha': 'area_pastagem_total'}, inplace=True)
-        df_int = pd.merge(emis_agro_sem_arroz, past_estado, on='estado', how='inner')
-        if len(df_int) > 0:
-            df_int['Intensidade_Carbono'] = df_int['emissao_liquida_toneladas'] / df_int['area_pastagem_total']
-            df_int = df_int.sort_values('Intensidade_Carbono', ascending=False)
-            
-            fig_int = px.bar(
-                df_int,
-                x='estado',
-                y='Intensidade_Carbono',
-                title="Intensidade de Carbono por Hectare Agropecuário",
-                labels={'estado': 'Estado', 'Intensidade_Carbono': 'tCO₂e / ha'}
-            )
-            fig_int.update_traces(marker_color='#1B4332')
-            fig_int.update_layout(xaxis_title="", height=400, paper_bgcolor='#FFFFFF', plot_bgcolor='#FFFFFF', margin=dict(t=40, l=20, r=20, b=20))
-            with st.expander("💡 Insights", expanded=True):
-                st.markdown('''
-                <div style="background-color: #007A33; padding: 15px; border-radius: 8px; color: white; margin-bottom: 10px;">
-                    <i>O Rio Grande do Sul destaca-se por sua alta intensidade de carbono — reflexo de uma produção pecuária densa concentrada em um espaço menor. Essa alta taxa de emissão por hectare revela que o estado é um candidato premium para a implementação de novas tecnologias de manejo sustentável e aditivos nutricionais (como inibidores de metano), o que viabiliza rapidamente a geração de créditos de alto valor agregado.</i>
-                </div>
-                ''', unsafe_allow_html=True)
-            st.plotly_chart(fig_int, use_container_width=True, config={'displayModeBar': False})
-            
     else:
         st.info("Sem dados de pastagem para esta seleção.")
 
